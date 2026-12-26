@@ -1,4 +1,4 @@
-/* Navy matches the resume; slate is a lighter tint of it.
+/* Navy matches the resume.
    Flat colour only: no gradients, shadows or rounded corners. */
 :root {
   --navy: #1f3458;
@@ -45,8 +45,6 @@ h1 { font: 600 3.25rem/1.1 var(--sans); letter-spacing: -.01em; }
   text-decoration: none;
 }
 .btn:hover { background: var(--navy-dark); border-color: #fff; }
-.masthead .btn-primary { background: #fff; border-color: #fff; color: var(--navy); }
-.masthead .btn-primary:hover { background: #e3e9f0; }
 
 /* ---------- Sections: heading on the left, content on the right ---------- */
 .section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: 3rem; padding: 3.25rem 0; }
