@@ -1,24 +1,21 @@
 /* Flat colour only: no gradients, shadows or rounded corners. */
 :root {
+  --blue: #183f94;
+  --blue-dark: #112f70;
   --navy: #14233c;
-  --navy-dark: #0d182b;
-  --slate: #b9c7d6;
+  --pale: #dbe6fb;
   --ink: #1e2733;
   --muted: #526071;
   --line: #cfd7e0;
-  --page: #ffffff;
+  --page: #fafafa;
   --sans: "Source Sans 3", Calibri, "Segoe UI", Arial, sans-serif;
   color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
-/* The frame joins the navy header, so the page is bordered on all four sides */
 body {
-  min-height: 100vh;
   margin: 0;
-  border: solid var(--navy);
-  border-width: 0 6px 6px;
   background: var(--page);
   color: var(--ink);
   font: 400 1.0625rem/1.55 var(--sans);
@@ -31,26 +28,27 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid #5f8fc9; outline-offset: 3px; }
 
 .wrap { width: 100%; max-width: 66rem; margin: 0 auto; padding: 0 2rem; }
-.skip { position: absolute; left: -999px; top: 0; z-index: 1; padding: .5rem 1rem; background: #fff; color: var(--navy); }
+.skip { position: absolute; left: -999px; top: 0; z-index: 1; padding: .5rem 1rem; background: #fff; color: var(--blue); }
 .skip:focus { left: 1rem; top: 1rem; }
 
 /* ---------- Header ---------- */
-.masthead { background: var(--navy); color: #fff; }
+.masthead { background: var(--blue); color: #fff; }
 .masthead .wrap { padding-top: 3rem; padding-bottom: 3rem; }
 .masthead a { color: #fff; }
+.masthead :focus-visible { outline-color: #fff; }
 .intro { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.75rem; }
 /* Runs from the top of the name's capitals to the bottom of the buttons */
-.headshot { grid-row: 1 / span 2; align-self: end; width: 7.5rem; height: 7.5rem; object-fit: cover; }
+.headshot { grid-row: 1 / span 2; align-self: end; width: 7.5rem; height: 7.5rem; border: 1px solid var(--pale); object-fit: cover; }
 h1 { font: 600 3.25rem/1.1 var(--sans); letter-spacing: -.01em; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 .btn {
   padding: .6rem 1.15rem;
-  border: 1px solid var(--slate);
+  border: 1px solid var(--pale);
   font-weight: 600;
   line-height: 1.4;
   text-decoration: none;
 }
-.btn:hover { background: var(--navy-dark); border-color: #fff; }
+.btn:hover { background: var(--blue-dark); border-color: #fff; }
 
 /* ---------- Sections: heading on the left, content on the right ---------- */
 .section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: 3rem; padding: 3.25rem 0; }
@@ -60,9 +58,9 @@ h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
 
 .entries { display: grid; gap: 2.5rem; list-style: none; }
 .entry { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; column-gap: 1.25rem; break-inside: avoid; }
-.logo { width: 2.5rem; height: 2.5rem; margin-top: .15rem; justify-self: center; object-fit: contain; }
-/* Solid square logos look heavier, so they sit slightly smaller */
-.logo.tile { padding: .125rem; }
+/* Every logo is the same square: on white with a thin border, or filled by its own solid background */
+.logo { width: 3rem; height: 3rem; padding: 4px; border: 1px solid var(--line); background: #fff; object-fit: contain; }
+.logo.tile { padding: 0; border: 0; }
 .place, .date { color: var(--muted); }
 .date { padding-top: .1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .detail { grid-column: 2 / -1; max-width: 42rem; margin-top: .6rem; }
@@ -84,7 +82,7 @@ ul.detail { padding-left: 1.1rem; list-style: square; }
 
 /* ---------- Phones ---------- */
 @media (max-width: 620px) {
-  .wrap { padding: 0 1rem; }
+  .wrap { padding: 0 1.25rem; }
   .masthead .wrap { padding-top: 2rem; padding-bottom: 2rem; }
   h1 { font-size: 2rem; }
   .actions { gap: .6rem; margin-top: 1.25rem; }
@@ -92,6 +90,7 @@ ul.detail { padding-left: 1.1rem; list-style: square; }
   .headshot { width: 6rem; height: calc(100% - .5rem); }
   .btn { padding: .6rem .9rem; }
   .entry { grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 1rem; }
+  .logo { width: 2.5rem; height: 2.5rem; padding: 3px; }
   .date { grid-column: 2; }
   .detail { grid-column: 1 / -1; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -106,7 +105,7 @@ ul.detail { padding-left: 1.1rem; list-style: square; }
 }
 
 @media print {
-  body { min-height: 0; border: 0; font-size: 9.5pt; line-height: 1.4; }
+  body { font-size: 9.5pt; line-height: 1.4; }
   .wrap { padding: 0; }
   .masthead { background: none; color: #000; }
   .masthead .wrap { padding: 0; }
